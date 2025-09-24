@@ -97,7 +97,6 @@ export default function Navbar() {
             ))}
           </ul>
 
-          <Button className="w-full">Queries?</Button>
           <a href="#contact">
             <Button className="w-full">Queries?</Button>
           </a>
