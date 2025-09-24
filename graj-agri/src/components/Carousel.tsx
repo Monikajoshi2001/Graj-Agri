@@ -1,19 +1,28 @@
 import { useState, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import NavigationButton from "../components/NavigationButton";
-import GalleryItem from "../components/GalleryItem";
-import DotIndicator from "../components/DotIndicator";
+import NavigationButton from "./NavigationButton";
+import GalleryItem from "./GalleryItem";
+import DotIndicator from "./DotIndicator";
 
-export default function Gallery() {
+type Props = {
+  productCategory: string;
+  children: React.JSX.Element;
+}
+
+export default function Carousel({ productCategory, children } : Props ) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
   const [touchEnd, setTouchEnd] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const importedImages = import.meta.glob(
-    "../assets/gallery/*.{png,jpg,jpeg,svg}",
+
+  const allImages  = import.meta.glob(
+    `../assets/products/categories/*/*.{png,jpg,jpeg,svg}`,
     {
       eager: true,
     }
+  );
+  const importedImages = Object.fromEntries(
+    Object.entries(allImages).filter(([path]) => path.includes(`/products/categories/${productCategory}/`))
   );
   const galleryImages = Object.values(importedImages).map(
     (mod) => (mod as { default: string }).default
@@ -27,12 +36,12 @@ export default function Gallery() {
   }));
 
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % galleryItems.length);
+    setCurrentIndex((prev) => (prev + 1) % (galleryItems.length + 1));
   };
 
   const prevSlide = () => {
     setCurrentIndex(
-      (prev) => (prev - 1 + galleryItems.length) % galleryItems.length
+      (prev) => (prev - 1 + galleryItems.length) % (galleryItems.length + 1)
     );
   };
 
@@ -58,11 +67,7 @@ export default function Gallery() {
   };
 
   return (
-    <div id="gallery" className="w-full max-w-7xl mx-auto px-4 py-8">
-      <h2 className="font-averia-gruesa text-5xl text-center mb-12 text-heading">
-        Gallery
-      </h2>
-
+    <div className="w-full max-w-7xl mx-auto px-4 py-8">
       <div className="relative">
         {/* Gallery slider container */}
         <div
@@ -79,6 +84,9 @@ export default function Gallery() {
               transform: `translateX(-${currentIndex * 100}%)`,
             }}
           >
+
+            {children}
+
             {galleryItems.map((item) => (
               <GalleryItem
                 key={item.id}
@@ -108,24 +116,13 @@ export default function Gallery() {
           </NavigationButton>
         </div>
 
-        {/* Navigation controls */}
-        <div className="flex items-center justify-center my-8 space-x-8">
-          <NavigationButton onClick={prevSlide} variant="text">
-            <ChevronLeft className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            <span className="font-medium text-sm md:text-base">PREVIOUS</span>
-          </NavigationButton>
-
-          <div className="text-gray-400 text-lg">|</div>
-
-          <NavigationButton onClick={nextSlide} variant="text">
-            <span className="font-medium text-sm md:text-base">NEXT</span>
-            <ChevronRight className="w-5 h-5 group-hover:scale-110 transition-transform" />
-          </NavigationButton>
-        </div>
+          <h3 className="text-center my-10 text-lg font-semibold text-gray-800 leading-tight">
+            {productCategory.toUpperCase()}
+          </h3>
 
         {/* Dots indicator */}
         <DotIndicator
-          total={galleryItems.length}
+          total={galleryItems.length + 1}
           currentIndex={currentIndex}
           onDotClick={setCurrentIndex}
         />

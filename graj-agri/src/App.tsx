@@ -1,5 +1,5 @@
 import "./App.css";
-import { Navbar, Hero, About, Products, Gallery, Services, Testimonials, ContactForm, ContactLocation } from "./sections";
+import { Navbar, Hero, About, Products, Services, Testimonials, ContactForm, ContactLocation } from "./sections";
 
 function App() {
   return (
@@ -9,7 +9,6 @@ function App() {
         <Hero />
         <About />
         <Products />
-        <Gallery />
         <Services />
         <Testimonials />
         <ContactForm />

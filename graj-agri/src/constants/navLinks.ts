@@ -16,10 +16,6 @@ export const navlinks = [
     href: "#products",
   },
   {
-    label: "Gallery",
-    href: "#gallery",
-  },
-  {
     label: "Testimonials",
     href: "#testimonials",
   },
