@@ -1,22 +1,21 @@
 import ProductCard from "../components/ProductCard";
-import product_img_1 from "../assets/products/product-1.png";
-import product_img_2 from "../assets/products/product-2.png";
-import product_img_3 from "../assets/products/product-3.png";
+import fertilizers_img from "../assets/products/cover_images/fertilizers.png";
+import insecticides_img from "../assets/products/cover_images/insecticides.png";
+import fungicides_img from "../assets/products/cover_images/fungicides.png";
+import herbicides_img from "../assets/products/cover_images/herbicides.png";
+import Carousel from "../components/Carousel";
+
+type ProductType = {
+  category: string;
+  categoryImage: string;
+}
 
 export default function Products() {
-  const products = [
-    {
-      productName: "Organic Fertilizer",
-      productImage: product_img_1,
-    },
-    {
-      productName: "Insecticides",
-      productImage: product_img_2,
-    },
-    {
-      productName: "Fungicides",
-      productImage: product_img_3,
-    },
+  const products: ProductType[]  = [
+    { category: "fertilizers", categoryImage: fertilizers_img},
+    { category: "insecticides", categoryImage: insecticides_img},
+    { category: "fungicides", categoryImage: fungicides_img},
+    { category: "herbicides", categoryImage: herbicides_img},
   ];
 
   return (
@@ -32,13 +31,12 @@ export default function Products() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12 place-items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 place-items-center max-w-4xl mx-auto">
           {products.map((product) => (
-            <ProductCard
-              key={product.productName}
-              productImage={product.productImage}
-              productName={product.productName}
-            />
+            <Carousel key={product.category} productCategory={product.category}> 
+              <ProductCard category={product.category} categoryImage={product.categoryImage} />
+            </Carousel>
+
           ))}
         </div>
       </div>
