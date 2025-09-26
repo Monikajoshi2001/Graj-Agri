@@ -41,7 +41,7 @@ export default function Carousel({ productCategory, children } : Props ) {
 
   const prevSlide = () => {
     setCurrentIndex(
-      (prev) => (prev - 1 + galleryItems.length) % (galleryItems.length + 1)
+      (prev) => (prev + galleryItems.length) % (galleryItems.length + 1)
     );
   };
 
