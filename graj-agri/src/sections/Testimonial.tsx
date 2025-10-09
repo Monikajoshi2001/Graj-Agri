@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import Logo from "../assets/icons/logo.png";
+import Logo from "/logo.png";
 import DotIndicator from "../components/DotIndicator";
 import testimonials from "../data/testimonials.json";
 
@@ -24,7 +24,7 @@ export default function Testimonials() {
       <div className="max-w-3xl w-full text-center">
         {/* Logo */}
         <div className="flex justify-center">
-          <img src={Logo} alt="logo" className="w-12 h-12 mb-4" />
+          <img src={Logo} alt="logo" className="w-17 h-17 mb-4" />
         </div>
 
         <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-heading font-averia-gruesa">

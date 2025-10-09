@@ -7,7 +7,7 @@ export default function Hero() {
       <div className="flex flex-col md:flex-row-reverse">
         {/* Left Side */}
         <div className="md:w-1/2">
-          <img src={heroImage} alt="" className="w-full h-full object-cover" />
+          <img src={heroImage} alt="" className="w-full h-full max-h-[650px] object-cover" />
         </div>
 
         {/* Right Side */}
@@ -15,7 +15,7 @@ export default function Hero() {
           <h1 className="text-5xl font-bold text-heading font-averia-gruesa">
             Apna Kisaan
           </h1>
-          <p className="font-[poppins]">
+          <p className="font-[poppins] text-xl">
             Empowering farmers with reliable and innovative agricultural
             solutions that enhance crop health, improve soil fertility, and
             deliver sustainable yields for a better tomorrow. At Apna Kisaan, we

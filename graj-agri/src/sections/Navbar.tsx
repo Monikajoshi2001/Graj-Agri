@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import logo from "../assets/icons/logo.png";
+import logo from "/logo.png";
 import { navlinks } from "../constants/navLinks";
 import { Menu, X } from "lucide-react";
 import Button from "../components/Button";
